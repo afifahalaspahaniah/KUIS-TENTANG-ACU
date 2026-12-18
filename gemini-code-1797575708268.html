@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Esai Kedekatan dengan Afifah</title>
+  <style>
+    :root {
+      --bg-pink: #ffe4ec;
+      --bg-pink-soft: #fff0f5;
+      --card-bg: #ffffff;
+      --pink-accent: #ec4899;
+      --pink-dark: #be185d;
+      --pink-border: #fbcfe8;
+      --text-main: #3f1d2b;
+      --text-muted: #7c4a5e;
+      --benar-bg: #dcfce7;
+      --benar-text: #166534;
+      --benar-border: #86efac;
+      --salah-bg: #ffe4e6;
+      --salah-text: #9f1239;
+      --salah-border: #fda4af;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, var(--bg-pink) 0%, var(--bg-pink-soft) 100%);
+      color: var(--text-main);
+    }
+
+    .kartu {
+      width: 100%;
+      max-width: 500px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 30px rgba(219, 39, 119, 0.12);
+      text-align: center;
+    }
+
+    .langkah {
+      display: inline-block;
+      background: var(--bg-pink-soft);
+      color: var(--pink-dark);
+      border: 1px solid var(--pink-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1, h2 {
+      margin: 0 0 16px;
+      font-size: 22px;
+      line-height: 1.35;
+      color: var(--text-main);
+    }
+
+    p {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1.5px solid var(--pink-border);
+      border-radius: 12px;
+      font-size: 15px;
+      color: var(--text-main);
+      background: #fffafc;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--pink-accent);
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18);
+    }
+
+    .daftar-sapaan {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .opsi-sapaan {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--pink-border);
+      border-radius: 12px;
+      background: #fffafc;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .opsi-sapaan:hover {
+      border-color: var(--pink-accent);
+      background: var(--bg-pink-soft);
+    }
+
+    .opsi-sapaan input[type="radio"] {
+      accent-color: var(--pink-accent);
+      margin: 0;
+    }
+
+    .baris-tombol {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .tombol {
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 12px;
+      background: var(--pink-accent);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .tombol:hover {
+      background: var(--pink-dark);
+    }
+
+    .tombol:active {
+      transform: scale(0.99);
+    }
+
+    .tombol-sekunder {
+      background: #fce7f3;
+      color: var(--pink-dark);
+    }
+
+    .tombol-sekunder:hover {
+      background: #fbcfe8;
+    }
+
+    .ringkasan {
+      background: var(--bg-pink-soft);
+      border: 1px solid var(--pink-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .feedback {
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      text-align: left;
+      line-height: 1.45;
+    }
+
+    .feedback-benar {
+      background: var(--benar-bg);
+      color: var(--benar-text);
+      border: 1px solid var(--benar-border);
+    }
+
+    .feedback-salah {
+      background: var(--salah-bg);
+      color: var(--salah-text);
+      border: 1px solid var(--salah-border);
+    }
+
+    .pesan-error {
+      color: #be123c;
+      font-size: 13px;
+      margin-bottom: 10px;
+      min-height: 18px;
+    }
+
+    .skor-akhir {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--pink-dark);
+      margin: 8px 0 14px;
+    }
+
+    .rekap-item {
+      text-align: left;
+      background: #fffafc;
+      border: 1px solid var(--pink-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 420px) {
+      .daftar-sapaan {
+        grid-template-columns: 1fr;
+      }
+      .baris-tombol {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="kartu" id="wadah-halaman"></main>
+
+  <script>
+    const pilihanSapaan = [
+      "pipah",
+      "incess",
+      "ummiy didiy",
+      "pipa got",
+      "apip",
+      "vanilla",
+      "onni",
+      "fifah",
+      "ipa"
+    ];
+
+    const soalEsai = [
+      {
+        pertanyaan: "siapa nama lengkap afifah?",
+        jawabanTampil: "afifah al aspahaniah",
+        cek: (input) => normalisasiTeks(input) === normalisasiTeks("afifah al aspahaniah")
+      },
+      {
+        pertanyaan: "berapa tanggal lahirnya?",
+        jawabanTampil: "27 oktober 2009",
+        cek: (input) => normalisasiTeks(input) === normalisasiTeks("27 oktober 2009")
+      },
+      {
+        pertanyaan: "dimana dia bersekolah?",
+        jawabanTampil: "athirah bone (mengandung kata 'athirah')",
+        cek: (input) => normalisasiTeks(input).includes("athirah")
+      },
+      {
+        pertanyaan: "apa rasa favoritnya?",
+        jawabanTampil: "vanilla",
+        cek: (input) => normalisasiTeks(input) === normalisasiTeks("vanilla")
+      },
+      {
+        pertanyaan: "apa agamanya?",
+        jawabanTampil: "islam",
+        cek: (input) => normalisasiTeks(input) === normalisasiTeks("islam")
+      }
+    ];
+
+    const state = {
+      nama: "",
+      sapaan: "",
+      responUji: "",
+      indeksSoal: 0,
+      skor: 0,
+      riwayat: []
+    };
+
+    const wadah = document.getElementById("wadah-halaman");
+
+    function normalisasiTeks(teks) {
+      return String(teks)
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, " ");
+    }
+
+    function escapeHtml(teks) {
+      return String(teks)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function tampilkanLangkah1() {
+      wadah.innerHTML = `
+        <span class="langkah">Langkah 1</span>
+        <h1>hai masukkan nama kamu</h1>
+        <input
+          id="input-nama"
+          type="text"
+          placeholder="Tulis namamu di sini..."
+          value="${escapeHtml(state.nama)}"
+          autocomplete="off"
+        />
+        <div class="pesan-error" id="error-nama"></div>
+        <button class="tombol" type="button" id="btn-lanjut-1">Lanjut</button>
+      `;
+
+      const inputNama = document.getElementById("input-nama");
+      const btnLanjut = document.getElementById("btn-lanjut-1");
+      const errorNama = document.getElementById("error-nama");
+
+      inputNama.focus();
+
+      function prosesNama() {
+        const nilai = inputNama.value.trim();
+        if (!nilai) {
+          errorNama.textContent = "Silakan masukkan nama kamu terlebih dahulu.";
+          inputNama.focus();
+          return;
+        }
+        state.nama = nilai;
+        tampilkanLangkah2();
+      }
+
+      btnLanjut.addEventListener("click", prosesNama);
+      inputNama.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") prosesNama();
+      });
+    }
+
+    function tampilkanLangkah2() {
+      const itemHtml = pilihanSapaan
+        .map((sapaan, idx) => {
+          const checked = state.sapaan === sapaan ? "checked" : "";
+          return `
+            <label class="opsi-sapaan" for="sapaan-${idx}">
+              <input
+                type="radio"
+                id="sapaan-${idx}"
+                name="pilihan-sapaan"
+                value="${escapeHtml(sapaan)}"
+                ${checked}
+              />
+              <span>${escapeHtml(sapaan)}</span>
+            </label>
+          `;
+        })
+        .join("");
+
+      wadah.innerHTML = `
+        <span class="langkah">Langkah 2</span>
+        <h2>sapaan apa yang kamu sering gunakan dengan afifah?</h2>
+        <div class="daftar-sapaan">${itemHtml}</div>
+        <div class="pesan-error" id="error-sapaan"></div>
+        <button class="tombol" type="button" id="btn-lanjut-2">Lanjut</button>
+      `;
+
+      document.getElementById("btn-lanjut-2").addEventListener("click", () => {
+        const terpilih = document.querySelector('input[name="pilihan-sapaan"]:checked');
+        if (!terpilih) {
+          document.getElementById("error-sapaan").textContent = "Pilih salah satu sapaan dulu ya.";
+          return;
+        }
+        state.sapaan = terpilih.value;
+        tampilkanLangkah3();
+      });
+    }
+
+    function tampilkanLangkah3() {
+      wadah.innerHTML = `
+        <span class="langkah">Langkah 3</span>
+        <h2>mau uji seberapa dekat kamu dengan afifah?</h2>
+        <div class="baris-tombol">
+          <button class="tombol tombol-sekunder" type="button" id="btn-mau">mau</button>
+          <button class="tombol" type="button" id="btn-mau-banget">mau banget</button>
+        </div>
+      `;
+
+      const mulaiEsai = (respon) => {
+        state.responUji = respon;
+        state.indeksSoal = 0;
+        state.skor = 0;
+        state.riwayat = [];
+        tampilkanSoalEsai();
+      };
+
+      document.getElementById("btn-mau").addEventListener("click", () => mulaiEsai("mau"));
+      document.getElementById("btn-mau-banget").addEventListener("click", () => mulaiEsai("mau banget"));
+    }
+
+    function tampilkanSoalEsai() {
+      const item = soalEsai[state.indeksSoal];
+      const nomor = state.indeksSoal + 1;
+      const total = soalEsai.length;
+
+      wadah.innerHTML = `
+        <span class="langkah">Pertanyaan Esai ${nomor} dari ${total}</span>
+        <div class="ringkasan">
+          <strong>${escapeHtml(state.nama)}</strong> (sapaan: <strong>${escapeHtml(state.sapaan)}</strong>) • Skor: <strong>${state.skor}</strong>
+        </div>
+        <h2>${nomor}. ${escapeHtml(item.pertanyaan)}</h2>
+        <input
+          id="input-esai"
+          type="text"
+          placeholder="Ketik jawabanmu di sini..."
+          autocomplete="off"
+        />
+        <div class="pesan-error" id="error-esai"></div>
+        <div id="wadah-feedback"></div>
+        <button class="tombol" type="button" id="btn-jawab">Kirim Jawaban</button>
+      `;
+
+      const inputEsai = document.getElementById("input-esai");
+      const btnJawab = document.getElementById("btn-jawab");
+      const errorEsai = document.getElementById("error-esai");
+      const wadahFeedback = document.getElementById("wadah-feedback");
+
+      inputEsai.focus();
+      let sudahDijawab = false;
+
+      function prosesJawaban() {
+        if (sudahDijawab) {
+          state.indeksSoal++;
+          if (state.indeksSoal < soalEsai.length) {
+            tampilkanSoalEsai();
+          } else {
+            tampilkanHasilAkhir();
+          }
+          return;
+        }
+
+        const jawabanUser = inputEsai.value.trim();
+        if (!jawabanUser) {
+          errorEsai.textContent = "Tulis jawabanmu dulu sebelum lanjut ya.";
+          inputEsai.focus();
+          return;
+        }
+
+        errorEsai.textContent = "";
+        sudahDijawab = true;
+        inputEsai.disabled = true;
+
+        const benar = item.cek(jawabanUser);
+        if (benar) {
+          state.skor += 20;
+        }
+
+        state.riwayat.push({
+          pertanyaan: item.pertanyaan,
+          jawabanUser,
+          jawabanTampil: item.jawabanTampil,
+          benar
+        });
+
+        wadahFeedback.innerHTML = benar
+          ? `<div class="feedback feedback-benar"><strong>Benar!</strong> Jawaban kamu tepat (+20 poin).</div>`
+          : `<div class="feedback feedback-salah"><strong>Kurang tepat!</strong> Jawaban yang diharapkan: <strong>${escapeHtml(item.jawabanTampil)}</strong>.</div>`;
+
+        btnJawab.textContent = nomor < total ? "Pertanyaan Berikutnya →" : "Lihat Hasil Akhir";
+        btnJawab.focus();
+      }
+
+      btnJawab.addEventListener("click", prosesJawaban);
+      inputEsai.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") prosesJawaban();
+      });
+    }
+
+    function tampilkanHasilAkhir() {
+      const jumlahBenar = state.riwayat.filter((r) => r.benar).length;
+      let komentar = "Masih perlu kenalan lebih banyak lagi nih!";
+      if (jumlahBenar === 5) komentar = "Keren banget! Kamu hafal semua tentang Afifah!";
+      else if (jumlahBenar >= 3) komentar = "Lumayan dekat juga nih, mayoritas jawabannya benar!";
+
+      const daftarRekap = state.riwayat
+        .map((r, idx) => `
+          <div class="rekap-item">
+            <div><strong>${idx + 1}. ${escapeHtml(r.pertanyaan)}</strong></div>
+            <div>Jawabanmu: <em>${escapeHtml(r.jawabanUser)}</em> — <strong>${r.benar ? "Benar ✅" : "Salah ❌"}</strong></div>
+            ${!r.benar ? `<div>Kunci: <strong>${escapeHtml(r.jawabanTampil)}</strong></div>` : ""}
+          </div>
+        `)
+        .join("");
+
+      wadah.innerHTML = `
+        <span class="langkah">Hasil Akhir</span>
+        <h2>Selesai, ${escapeHtml(state.nama)}!</h2>
+        <p>${komentar}</p>
+        <div class="skor-akhir">${state.skor} / 100</div>
+        <p style="margin-bottom: 14px;">Benar <strong>${jumlahBenar}</strong> dari <strong>${soalEsai.length}</strong> pertanyaan (sapaan: <strong>${escapeHtml(state.sapaan)}</strong>).</p>
+        ${daftarRekap}
+        <button class="tombol tombol-sekunder" type="button" id="btn-ulang-semua">Main Lagi dari Awal</button>
+      `;
+
+      document.getElementById("btn-ulang-semua").addEventListener("click", () => {
+        state.nama = "";
+        state.sapaan = "";
+        state.responUji = "";
+        state.indeksSoal = 0;
+        state.skor = 0;
+        state.riwayat = [];
+        tampilkanLangkah1();
+      });
+    }
+
+    tampilkanLangkah1();
+  </script>
+</body>
+</html>
